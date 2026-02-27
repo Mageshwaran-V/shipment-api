@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: ./server
+    image: shipment-api:latest
+    container_name: shipment_api
+    ports:
+      - "8000:8000"
+    environment:
+      # Comma-separated list of valid API keys
+      SHIPMENT_API_KEYS: "sk_test_demo,sk_live_changeme"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
